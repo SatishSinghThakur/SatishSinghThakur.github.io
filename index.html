@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satish Singh Thakur - Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style for the theme toggle button */
+        .theme-switch-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        /* Blinking cursor for typing animation */
+        .blinking-cursor {
+            border-right: 2px solid;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: currentColor }
+        }
+    </style>
+    <script>
+        // Set up Tailwind dark mode
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-500">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-900 dark:text-white">Satish Singh Thakur</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">About</a>
+                <a href="#experience" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Experience</a>
+                <a href="#projects" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Projects</a>
+                <a href="#skills" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Skills</a>
+                <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Contact</a>
+                <button id="theme-toggle" class="theme-switch-button text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+                    <i id="theme-toggle-dark-icon" class="hidden h-5 w-5" data-lucide="moon"></i>
+                    <i id="theme-toggle-light-icon" class="hidden h-5 w-5" data-lucide="sun"></i>
+                </button>
+            </nav>
+            <div class="flex items-center md:hidden">
+                 <button id="mobile-theme-toggle" class="theme-switch-button text-gray-600 dark:text-gray-300 mr-4">
+                    <i id="mobile-theme-toggle-dark-icon" class="hidden h-5 w-5" data-lucide="moon"></i>
+                    <i id="mobile-theme-toggle-light-icon" class="hidden h-5 w-5" data-lucide="sun"></i>
+                </button>
+                <button id="mobile-menu-button" class="text-gray-800 dark:text-gray-300">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800">
+            <a href="#about" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">About</a>
+            <a href="#experience" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Experience</a>
+            <a href="#education" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Education</a>
+            <a href="#projects" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Projects</a>
+            <a href="#skills" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Skills</a>
+            <a href="#achievements" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Achievements</a>
+            <a href="#contact" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pt-24">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col md:flex-row items-center justify-center text-center md:text-left">
+            <div class="md:w-1/2 md:pr-10">
+                <img src="Pic.JPG" alt="Satish Singh Thakur" class="rounded-full w-40 h-40 md:w-56 md:h-56 object-cover mx-auto md:mx-0 mb-8 border-4 border-indigo-500 shadow-lg">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-4">Satish Singh Thakur</h1>
+                <h2 class="text-2xl md:text-3xl text-indigo-500 dark:text-indigo-400 mb-6">Engineer</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-xl mx-auto md:mx-0">
+                    Building and maintaining backend services with a focus on high-quality code and performance.
+                </p>
+                <div class="flex justify-center md:justify-start space-x-6 mb-8">
+                    <a href="https://github.com/SatishSinghThakur" target="_blank" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300" aria-label="GitHub"><i data-lucide="github" class="w-8 h-8"></i></a>
+                    <a href="https://www.linkedin.com/in/satish-singh-thakur-a631809a/" target="_blank" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-8 h-8"></i></a>
+                    <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300" aria-label="Twitter"><i data-lucide="twitter" class="w-8 h-8"></i></a>
+                </div>
+                <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 inline-block">Contact Me</a>
+                <a href="Satish_Resume (3).pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 inline-block" >Resume</a>
+            </div>
+             <div class="md:w-1/2 mt-12 md:mt-0">
+                 <div class="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden max-w-lg mx-auto">
+                    <div class="bg-gray-200 dark:bg-gray-700 px-4 py-3 border-b border-gray-300 dark:border-gray-600 flex items-center">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="flex-grow text-center text-sm text-gray-600 dark:text-gray-400 font-mono">
+                            MySkills.jsx
+                        </div>
+                    </div>
+                    <div class="p-4 font-mono text-sm text-gray-800 dark:text-gray-200 min-h-[250px]">
+                        <pre class="whitespace-pre-wrap"><code><span class="text-purple-600 dark:text-purple-400">const</span> <span class="text-blue-600 dark:text-blue-400">Portfolio</span> = () => {
+  <span class="text-purple-600 dark:text-purple-400">const</span> [skills] = <span class="text-yellow-500">useState</span>([
+    '<span id="skill-text" class="text-green-600 dark:text-green-400"></span><span class="blinking-cursor text-green-600 dark:text-green-400">|</span>'
+  ]);
+
+  <span class="text-purple-600 dark:text-purple-400">return</span> (
+    <span class="text-gray-500">&lt;!-- ... --&gt;</span>
+  );
+};</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- About Section -->
+        <section id="about" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">About Me</h2>
+                <p class="text-indigo-500 dark:text-indigo-400">My professional summary</p>
+            </div>
+            <div class="max-w-4xl mx-auto bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg">
+                   Motivated and enthusiastic entry-level software developer with a solid foundation in Core Java, OOPS, and cloud technologies (AWS, Azure). Skilled in building and maintaining backend services using Spring Boot and experienced in developing simple RESTful APIs and working with databases (MySQL, MongoDB). Quick learner with strong problem-solving abilities and the ability to collaborate effectively in team environments. Eager to apply technical skills, learn new technologies, and grow as a software developer while contributing to real-world projects.
+                </p>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Work Experience</h2>
+                <p class="text-indigo-500 dark:text-indigo-400">My professional career path</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="relative border-l-2 border-indigo-500 pl-10">
+                    <!-- Experience Item 1 -->
+                    <div class="mb-12">
+                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 bg-indigo-500 rounded-full border-4 border-white dark:border-gray-900"></div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">March 2022 - Present</p>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Engineer</h3>
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-2">LTIMindtree - Chennai, TN</p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-2">
+                            <li>Developed and maintained backend services for web and Java applications. Created APIs and optimized database queries for better performance.</li>
+                            <li>Involved in the analysis, design, code, modification, and implementation of user requirements. Developed Java modules that implement business rules and workflows using Spring Boot.</li>
+                            <li>Worked with the team to develop new features, improve existing ones, and implement new features and functionalities based on customer requirements.</li>
+                            <li>Used GitHub as version control to store source code and implemented Git for branching and merging operations for Java source code.</li>
+                            <li>Provided technical support to clients and maintained documentation. Designed and implemented a new RESTful API for a Java application.</li>
+                            <li>Created and updated technical documentation and SOPs, reducing the onboarding time for new team members by 25%.</li>
+                            <li>Resolve bugs and change requests to existing code, which increases productivity by 10%.</li>
+                        </ul>
+                    </div>
+                     <!-- Experience Item 2 -->
+                    <div class="mb-12">
+                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 bg-indigo-500 rounded-full border-4 border-white dark:border-gray-900"></div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Dec 2021 - March 2022</p>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Trainee Engineer</h3>
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-2">LTIMindtree - Bhubaneswar, Odisha</p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-2">
+                            <li>Trained in cloud platforms (AWS, Azure, VMware, Oracle Cloud) and scripting (Python, Shell).</li>
+                            <li>Gained hands-on experience with databases (MySQL, MongoDB) and system administration (Linux, Windows).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Education</h2>
+                <p class="text-indigo-500 dark:text-indigo-400">My academic background</p>
+            </div>
+            <div class="max-w-4xl mx-auto bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl text-center">
+                 <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Dr. A.P.J Abdul Kalam Technical University, Lucknow</h3>
+                 <p class="text-lg text-indigo-500 dark:text-indigo-400 mt-2">Bachelor of Technology in Computer Science</p>
+                 <p class="text-gray-500 dark:text-gray-400 mt-2">2017 - 2021</p>
+                 <p class="text-gray-700 dark:text-gray-300 mt-1">CGPA: 7.7/10.0</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Projects</h2>
+                <p class="text-indigo-500 dark:text-indigo-400">A showcase of my work</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <img src="https://placehold.co/600x400/1a202c/7e8a9c?text=AI+Aggregator" alt="AI Aggregation Project" class="w-full h-48 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">AI Aggregation with Fallback</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 flex-grow">A backend service to aggregate responses from multiple AI providers (OpenAI, Claude, Gemini) with fallback for reliability. Implemented provider chaining with retries and graceful degradation using Resilience4j.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Java</span>
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Spring Boot</span>
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Resilience4j</span>
+                        </div>
+                        <div class="flex space-x-4 mt-auto">
+                            <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Live Demo</a>
+                            <a href="https://github.com/SatishSinghThakur/NewAI" target="_blank" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Project 2 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <img src="https://placehold.co/600x400/1a202c/7e8a9c?text=Bookstore" alt="Online Bookstore Project" class="w-full h-48 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Online Bookstore Web Application</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 flex-grow">A web app for purchasing books online. Customers can search by title or author, add books to a cart, and complete the purchase. Includes user authentication via Okta.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Spring Boot</span>
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Angular</span>
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">MySQL</span>
+                        </div>
+                        <div class="flex space-x-4 mt-auto">
+                            <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Live Demo</a>
+                            <a href="#" target="_blank" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 (Placeholder) -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <img src="https://placehold.co/600x400/1a202c/7e8a9c?text=Project+3" alt="Project 3" class="w-full h-48 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Future Project</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 flex-grow">Work on Progress</p>
+                         <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Tech A</span>
+                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Tech B</span>
+                        </div>
+                        <div class="flex space-x-4 mt-auto">
+                             <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Live Demo</a>
+                            <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Technical Skills</h2>
+                <p class="text-indigo-500 dark:text-indigo-400">Technologies I've been working with</p>
+            </div>
+            <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 text-center">
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="code" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Java</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="brain-circuit" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Python</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="leaf" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Spring Boot</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="layers" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Spring MVC</span></div>
+                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="braces" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>JavaScript</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="atom" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Angular</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="database" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>MySQL</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="leaf" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>MongoDB</span></div>
+                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="container" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Docker</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="cloud" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>AWS</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="cloudy" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Azure</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="git-branch" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>GitHub</span></div>
+                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="wrench" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Maven</span></div>
+                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="siren" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Jenkins</span></div>
+                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="send" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Postman</span></div>
+            </div>
+        </section>
+
+        <!-- Certifications & Achievements Section -->
+        <section id="achievements" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Certifications & Achievements</h2>
+                <p class="text-indigo-500 dark:text-indigo-400">My credentials and recognitions</p>
+            </div>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Achievements</h3>
+                    <ul class="list-none space-y-3 text-center text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center justify-center"><i data-lucide="star" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> "Star Performer of the Month" award (8 times)</li>
+                        <li class="flex items-center justify-center"><i data-lucide="key" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> "Key Performer of the Month" & "Best Employee of the Year"</li>
+                         <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Certificate of Appreciation from Leadership</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Certifications</h3>
+                    <ul class="list-none space-y-3 text-center text-gray-600 dark:text-gray-300">
+                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Oracle Cloud Infrastructure 2024 Foundation</li>
+                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> AWS Knowledge: Cloud Essentials</li>
+                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> AWS Partner: Accreditation (Technical)</li>
+                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Generative AI Fundamentals - Databricks</li>
+                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Introduction to Responsible AI - Google</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Contact Me</h2>
+                <p class="text-indigo-500 dark:text-indigo-400">Let's get in touch</p>
+            </div>
+            <div class="max-w-xl mx-auto">
+                <form id="contact-form" class="bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required value="">
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" id="submit-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+                 <div id="form-status" class="mt-4 text-center"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500 dark:text-gray-400">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://github.com/SatishSinghThakur" target="_blank" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="GitHub"><i data-lucide="github"></i></a>
+                <a href="https://www.linkedin.com/in/satish-singh-thakur-a631809a/" target="_blank" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                <a href="#" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            </div>
+            <p>&copy; 2025 Satish Singh Thakur. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        lucide.createIcons();
+
+        // Theme toggle logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        const mobileThemeToggleDarkIcon = document.getElementById('mobile-theme-toggle-dark-icon');
+        const mobileThemeToggleLightIcon = document.getElementById('mobile-theme-toggle-light-icon');
+
+        // Check for saved theme in localStorage
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+            mobileThemeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+            mobileThemeToggleDarkIcon.classList.remove('hidden');
+        }
+        
+        const toggleTheme = () => {
+             // toggle icons inside button
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+            mobileThemeToggleDarkIcon.classList.toggle('hidden');
+            mobileThemeToggleLightIcon.classList.toggle('hidden');
+
+            // if set via local storage previously
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            // if NOT set via local storage previously
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.getElementsByTagName('a');
+        for (let link of mobileMenuLinks) {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        }
+        
+        // Typing animation for skills
+        document.addEventListener('DOMContentLoaded', () => {
+            const skills = ["Java", "Spring Boot", "Python", "AWS", "Angular", "Docker", "MySQL"];
+            const skillTextElement = document.getElementById('skill-text');
+            let skillIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                if (!skillTextElement) return;
+                const currentSkill = skills[skillIndex];
+                if (isDeleting) {
+                    skillTextElement.textContent = currentSkill.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    skillTextElement.textContent = currentSkill.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                if (!isDeleting && charIndex === currentSkill.length) {
+                    setTimeout(() => isDeleting = true, 2000);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    skillIndex = (skillIndex + 1) % skills.length;
+                }
+
+                const typingSpeed = isDeleting ? 100 : 150;
+                setTimeout(type, typingSpeed);
+            }
+
+            type();
+        });
+
+        // --- Firebase Contact Form Logic ---
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "AIzaSyBdffcmOOyTn2FmzMJ5166m-x1uBNVKwYE",
+            authDomain: "my-portfolio-1a95f.firebaseapp.com",
+            projectId: "my-portfolio-1a95f",
+            storageBucket: "my-portfolio-1a95f.firebasestorage.app",
+            messagingSenderId: "773925961479",
+            appId: "1:773925961479:web:db9fda5c1fc4ea1abbcfa2",
+            measurementId: "G-QB61042E49"
+        };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const auth = getAuth(app);
+
+            (async () => {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Authentication failed:", error);
+                }
+            })();
+
+            const contactForm = document.getElementById('contact-form');
+            const submitButton = document.getElementById('submit-button');
+            const formStatus = document.getElementById('form-status');
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = contactForm.name.value.trim();
+                const email = contactForm.email.value.trim();
+                const message = contactForm.message.value.trim();
+
+                if (!name || !email || !message) {
+                    formStatus.innerHTML = `<p class="text-red-500">Please fill out all fields.</p>`;
+                    return;
+                }
+                
+                submitButton.disabled = true;
+                submitButton.textContent = 'Sending...';
+                formStatus.innerHTML = '';
+
+                try {
+                    const messagesCollection = collection(db, `/artifacts/${appId}/public/data/messages`);
+                    await addDoc(messagesCollection, {
+                        name: name,
+                        email: email,
+                        message: message,
+                        createdAt: serverTimestamp()
+                    });
+
+                    formStatus.innerHTML = `<p class="text-green-500">Message sent successfully! Thank you.</p>`;
+                    contactForm.reset();
+
+                } catch (error) {
+                    console.error("Error adding document: ", error);
+                    formStatus.innerHTML = `<p class="text-red-500">Sorry, there was an error sending your message. Please try again later.</p>`;
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Send Message';
+                }
+            });
+        } catch (e) {
+            console.error("Firebase initialization failed. Contact form will not work.", e);
+            const formStatus = document.getElementById('form-status');
+            if(formStatus) formStatus.innerHTML = `<p class="text-yellow-500">Contact form is currently unavailable.</p>`;
+        }
+
+    </script>
+
+</body>
+
+</html>
+
