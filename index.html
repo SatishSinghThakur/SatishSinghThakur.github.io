@@ -347,13 +347,18 @@
                 <a href="https://www.linkedin.com/in/satish-singh-thakur-a631809a/" target="_blank" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
                 <a href="#" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="Twitter"><i data-lucide="twitter"></i></a>
             </div>
+            <div class="flex justify-center items-center space-x-2 mb-4">
+                <i data-lucide="eye" class="w-5 h-5"></i>
+                <span>Visitors:</span>
+                <span id="visitor-count" class="font-bold">...</span>
+            </div>
             <p>&copy; 2025 Satish Singh Thakur. All rights reserved.</p>
         </div>
     </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, serverTimestamp, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         lucide.createIcons();
@@ -425,45 +430,14 @@
             });
         }
         
-        // Typing animation for skills
-        document.addEventListener('DOMContentLoaded', () => {
-            const skills = ["Java", "Spring Boot", "Python", "AWS", "Angular", "Docker", "MySQL"];
-            const skillTextElement = document.getElementById('skill-text');
-            let skillIndex = 0;
-            let charIndex = 0;
-            let isDeleting = false;
+        
 
-            function type() {
-                if (!skillTextElement) return;
-                const currentSkill = skills[skillIndex];
-                if (isDeleting) {
-                    skillTextElement.textContent = currentSkill.substring(0, charIndex - 1);
-                    charIndex--;
-                } else {
-                    skillTextElement.textContent = currentSkill.substring(0, charIndex + 1);
-                    charIndex++;
-                }
-
-                if (!isDeleting && charIndex === currentSkill.length) {
-                    setTimeout(() => isDeleting = true, 2000);
-                } else if (isDeleting && charIndex === 0) {
-                    isDeleting = false;
-                    skillIndex = (skillIndex + 1) % skills.length;
-                }
-
-                const typingSpeed = isDeleting ? 100 : 150;
-                setTimeout(type, typingSpeed);
-            }
-
-            type();
-        });
-
-        // --- Firebase Contact Form Logic ---
+        // --- Firebase Logic ---
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
             apiKey: "AIzaSyBdffcmOOyTn2FmzMJ5166m-x1uBNVKwYE",
             authDomain: "my-portfolio-1a95f.firebaseapp.com",
             projectId: "my-portfolio-1a95f",
-            storageBucket: "my-portfolio-1a95f.firebasestorage.app",
+            storageBucket: "my-portfolio-1a95f.appspot.com",
             messagingSenderId: "773925961479",
             appId: "1:773925961479:web:db9fda5c1fc4ea1abbcfa2",
             measurementId: "G-QB61042E49"
@@ -475,7 +449,7 @@
             const db = getFirestore(app);
             const auth = getAuth(app);
 
-            (async () => {
+            const initAuth = async () => {
                 try {
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
@@ -485,7 +459,8 @@
                 } catch (error) {
                     console.error("Authentication failed:", error);
                 }
-            })();
+            };
+            
 
             const contactForm = document.getElementById('contact-form');
             const submitButton = document.getElementById('submit-button');
@@ -527,10 +502,72 @@
                     submitButton.textContent = 'Send Message';
                 }
             });
+
+            // --- Visitor Count Logic ---
+            const updateVisitorCount = async () => {
+                const countElement = document.getElementById('visitor-count');
+                if (!countElement) return;
+
+                try {
+                    const counterRef = doc(db, `/artifacts/${appId}/public/data/analytics`, 'visitor-counter');
+                    
+                    await runTransaction(db, async (transaction) => {
+                        const counterDoc = await transaction.get(counterRef);
+                        const newCount = (counterDoc.data()?.count || 0) + 1;
+                        transaction.set(counterRef, { count: newCount }, { merge: true });
+                        countElement.textContent = newCount;
+                    });
+
+                } catch (error) {
+                    console.error("Error updating visitor count:", error);
+                    countElement.textContent = 'N/A';
+                }
+            };
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // Typing animation for skills
+                const skills = ["Java", "Spring Boot", "Python", "AWS", "Angular", "Docker", "MySQL"];
+                const skillTextElement = document.getElementById('skill-text');
+                let skillIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+
+                function type() {
+                    if (!skillTextElement) return;
+                    const currentSkill = skills[skillIndex];
+                    if (isDeleting) {
+                        skillTextElement.textContent = currentSkill.substring(0, charIndex - 1);
+                        charIndex--;
+                    } else {
+                        skillTextElement.textContent = currentSkill.substring(0, charIndex + 1);
+                        charIndex++;
+                    }
+
+                    if (!isDeleting && charIndex === currentSkill.length) {
+                        setTimeout(() => isDeleting = true, 2000);
+                    } else if (isDeleting && charIndex === 0) {
+                        isDeleting = false;
+                        skillIndex = (skillIndex + 1) % skills.length;
+                    }
+
+                    const typingSpeed = isDeleting ? 100 : 150;
+                    setTimeout(type, typingSpeed);
+                }
+                type();
+
+                // Initialize auth and then update visitor count
+                initAuth().then(() => {
+                    updateVisitorCount();
+                });
+            });
+
+
         } catch (e) {
-            console.error("Firebase initialization failed. Contact form will not work.", e);
+            console.error("Firebase initialization failed. Dynamic features will not work.", e);
             const formStatus = document.getElementById('form-status');
+            const visitorCount = document.getElementById('visitor-count');
             if(formStatus) formStatus.innerHTML = `<p class="text-yellow-500">Contact form is currently unavailable.</p>`;
+            if(visitorCount) visitorCount.textContent = 'N/A';
         }
 
     </script>
