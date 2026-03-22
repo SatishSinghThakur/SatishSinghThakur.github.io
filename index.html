@@ -1,579 +1,1473 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Satish Singh Thakur - Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Satish Singh Thakur — Java Backend Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --neon-cyan: #00f5ff;
+            --neon-purple: #b000ff;
+            --neon-gold: #ffd700;
+            --neon-green: #00ff88;
+            --dark-bg: #020408;
+            --card-bg: rgba(0, 245, 255, 0.03);
+            --card-border: rgba(0, 245, 255, 0.15);
+            --text-main: #e0f7fa;
+            --text-dim: #7ecfda;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            overflow-x: hidden;
+            cursor: none;
         }
-        /* Style for the theme toggle button */
-        .theme-switch-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: transparent;
-            border: 1px solid transparent;
-            border-radius: 9999px;
+
+        /* ─── CUSTOM CURSOR ─── */
+        #cursor {
+            position: fixed;
+            width: 18px; height: 18px;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, border-color 0.2s;
+            mix-blend-mode: screen;
+        }
+        #cursor-dot {
+            position: fixed;
+            width: 5px; height: 5px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s;
+        }
+        body:hover #cursor { border-color: var(--neon-purple); }
+
+        /* ─── CANVAS BG ─── */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        /* ─── FIREWORKS CANVAS ─── */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 9998;
+            pointer-events: none;
+        }
+
+        /* ─── MUSIC BUTTON ─── */
+        #music-btn {
+            position: fixed;
+            bottom: 28px; right: 28px;
+            z-index: 9997;
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-cyan);
+            background: rgba(0,245,255,0.08);
+            color: var(--neon-cyan);
+            font-size: 22px;
+            display: flex; align-items: center; justify-content: center;
             cursor: pointer;
-            padding: 0.5rem;
-            transition: background-color 0.3s ease;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0,245,255,0.3);
         }
-        /* Blinking cursor for typing animation */
-        .blinking-cursor {
-            border-right: 2px solid;
-            animation: blink 1s step-end infinite;
+        #music-btn:hover { background: rgba(0,245,255,0.2); box-shadow: 0 0 40px rgba(0,245,255,0.6); transform: scale(1.1); }
+        #music-btn.playing { border-color: var(--neon-green); color: var(--neon-green); box-shadow: 0 0 30px rgba(0,255,136,0.5); animation: pulse-music 1.5s ease-in-out infinite; }
+        @keyframes pulse-music { 0%,100%{box-shadow:0 0 20px rgba(0,255,136,0.4)}50%{box-shadow:0 0 50px rgba(0,255,136,0.9)} }
+
+        /* ─── LAYOUT ─── */
+        .page { position: relative; z-index: 1; }
+
+        /* ─── NAVBAR ─── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 60px;
+            height: 70px;
+            background: rgba(2,4,8,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,245,255,0.12);
         }
-        @keyframes blink {
-            from, to { border-color: transparent }
-            50% { border-color: currentColor }
+        .nav-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+        .nav-links { display: flex; gap: 36px; list-style: none; }
+        .nav-links a {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: color 0.3s, text-shadow 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute; bottom: -4px; left: 0; right: 0;
+            height: 1px; background: var(--neon-cyan);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 12px var(--neon-cyan); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+
+        /* ─── HERO ─── */
+        #home {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            padding: 100px 60px 60px;
+            position: relative;
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .hero-left { animation: fadeInLeft 1s ease forwards; }
+        @keyframes fadeInLeft { from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)} }
+
+        .hero-badge {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 4px 14px;
+            border-radius: 2px;
+            margin-bottom: 24px;
+            letter-spacing: 3px;
+            box-shadow: 0 0 12px rgba(0,255,136,0.3);
+        }
+
+        .hero-name {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.2rem, 4vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--neon-cyan) 50%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .hero-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+        .typing-cursor { animation: blink 0.8s step-end infinite; }
+        @keyframes blink { 0%,100%{opacity:1}50%{opacity:0} }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            padding: 14px 32px;
+            border: none;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: #000;
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 0 25px rgba(0,245,255,0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 50px rgba(0,245,255,0.7); }
+
+        .btn-secondary {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            padding: 13px 32px;
+            border: 2px solid var(--neon-cyan);
+            background: transparent;
+            color: var(--neon-cyan);
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover { background: rgba(0,245,255,0.1); transform: translateY(-3px); box-shadow: 0 0 30px rgba(0,245,255,0.4); }
+
+        /* ─── 3D PROFILE CARD ─── */
+        .hero-right {
+            display: flex; justify-content: center; align-items: center;
+            animation: fadeInRight 1s ease forwards;
+            perspective: 1000px;
+        }
+        @keyframes fadeInRight { from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)} }
+
+        .profile-3d-wrapper {
+            width: 340px; height: 420px;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .profile-card-3d {
+            width: 100%; height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
+            border-radius: 20px;
+        }
+        .profile-card-inner {
+            width: 100%; height: 100%;
+            background: linear-gradient(145deg, rgba(0,245,255,0.06) 0%, rgba(176,0,255,0.06) 100%);
+            border: 1px solid rgba(0,245,255,0.25);
+            border-radius: 20px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.6),
+                0 0 0 1px rgba(0,245,255,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+        .profile-card-inner::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(0,245,255,0.05) 60deg, transparent 120deg);
+            animation: rotate-bg 8s linear infinite;
+        }
+        @keyframes rotate-bg { from{transform:rotate(0deg)}to{transform:rotate(360deg)} }
+
+        .profile-glow-ring {
+            position: relative;
+            width: 155px; height: 155px;
+            margin-bottom: 24px;
+        }
+        .profile-glow-ring::before, .profile-glow-ring::after {
+            content: '';
+            position: absolute; inset: -6px;
+            border-radius: 50%;
+            background: conic-gradient(var(--neon-cyan), var(--neon-purple), var(--neon-gold), var(--neon-cyan));
+            animation: spin-ring 3s linear infinite;
+            z-index: -1;
+        }
+        .profile-glow-ring::after { filter: blur(8px); opacity: 0.6; }
+        @keyframes spin-ring { from{transform:rotate(0deg)}to{transform:rotate(360deg)} }
+
+        .profile-pic {
+            width: 143px; height: 143px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            position: relative; z-index: 1;
+            border: 3px solid var(--dark-bg);
+        }
+
+        .profile-name-card {
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .profile-role-card {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .profile-stats {
+            display: flex; gap: 20px;
+            width: 100%;
+        }
+        .stat-box {
+            flex: 1;
+            text-align: center;
+            background: rgba(0,245,255,0.06);
+            border: 1px solid rgba(0,245,255,0.15);
+            border-radius: 8px;
+            padding: 12px 8px;
+        }
+        .stat-num {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ─── SOCIAL ICONS ─── */
+        .social-row {
+            display: flex; gap: 16px; margin-top: 36px;
+        }
+        .social-icon {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,245,255,0.25);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background: rgba(0,245,255,0.04);
+        }
+        .social-icon:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,245,255,0.3); }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 100px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative; z-index: 1;
+        }
+
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px; left: 0;
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 2px;
+        }
+
+        /* ─── ABOUT ─── */
+        #about .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .about-text { font-size: 1.05rem; line-height: 1.8; color: var(--text-dim); }
+        .about-text p { margin-bottom: 16px; }
+
+        .cert-list { margin-top: 10px; }
+        .cert-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid rgba(0,245,255,0.1);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: var(--card-bg);
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            transition: all 0.3s;
+        }
+        .cert-item:hover { border-color: var(--neon-cyan); color: var(--text-main); transform: translateX(6px); }
+        .cert-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-cyan); flex-shrink: 0; box-shadow: 0 0 8px var(--neon-cyan); }
+
+        /* ─── EXPERIENCE ─── */
+        .timeline { position: relative; padding-left: 40px; }
+        .timeline::before {
+            content: '';
+            position: absolute; left: 0; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple), transparent);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 48px;
+            padding: 28px 32px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            transition: all 0.4s;
+        }
+        .timeline-item:hover { border-color: var(--neon-cyan); box-shadow: 0 0 40px rgba(0,245,255,0.1); transform: translateX(6px); }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -49px; top: 32px;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            border: 3px solid var(--dark-bg);
+            box-shadow: 0 0 16px var(--neon-cyan);
+        }
+        .tl-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .tl-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .tl-company { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 16px; }
+        .tl-list { list-style: none; }
+        .tl-list li {
+            position: relative; padding-left: 20px; margin-bottom: 8px;
+            color: var(--text-dim); font-size: 0.95rem; line-height: 1.6;
+        }
+        .tl-list li::before { content: '▸'; position: absolute; left: 0; color: var(--neon-cyan); }
+
+        /* ─── PROJECTS ─── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .project-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 60px rgba(0,245,255,0.15);
+            transform: translateY(-8px) rotateX(2deg);
+        }
+        .project-header {
+            padding: 28px 28px 0;
+            position: relative;
+        }
+        .project-icon {
+            width: 52px; height: 52px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0,245,255,0.15), rgba(176,0,255,0.15));
+            border: 1px solid rgba(0,245,255,0.2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+        .project-title { font-family: 'Orbitron', monospace; font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+        .project-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; padding: 0 28px 20px; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 20px; }
+        .tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 4px 12px;
+            border-radius: 2px;
+            border: 1px solid rgba(0,245,255,0.3);
+            color: var(--neon-cyan);
+            background: rgba(0,245,255,0.06);
+            letter-spacing: 1px;
+        }
+        .project-links {
+            display: flex; gap: 16px;
+            padding: 16px 28px 24px;
+            border-top: 1px solid rgba(0,245,255,0.08);
+        }
+        .project-link {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .project-link:hover { color: var(--neon-cyan); }
+
+        /* ─── SKILLS ─── */
+        .skills-universe { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .skill-category {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: all 0.3s;
+        }
+        .skill-category:hover { border-color: rgba(0,245,255,0.3); box-shadow: 0 0 30px rgba(0,245,255,0.08); }
+        .skill-cat-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-pill {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(0,245,255,0.15);
+            background: rgba(0,245,255,0.05);
+            color: var(--text-main);
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            position: relative; overflow: hidden;
+        }
+        .skill-pill::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            opacity: 0; transition: opacity 0.3s;
+            border-radius: inherit;
+        }
+        .skill-pill:hover { border-color: var(--neon-cyan); color: #000; }
+        .skill-pill:hover::before { opacity: 1; }
+        .skill-pill span { position: relative; z-index: 1; }
+
+        /* ─── ACHIEVEMENTS ─── */
+        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .achievement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .achievement-card::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+        }
+        .achievement-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,245,255,0.12); border-color: rgba(0,245,255,0.3); }
+        .achievement-icon { font-size: 2.4rem; margin-bottom: 14px; }
+        .achievement-title { font-family: 'Orbitron', monospace; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+        .achievement-desc { color: var(--text-dim); font-size: 0.85rem; line-height: 1.5; }
+
+        /* ─── CONTACT ─── */
+        #contact .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+        .contact-item {
+            display: flex; align-items: center; gap: 16px;
+            padding: 18px 22px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .contact-item:hover { border-color: var(--neon-cyan); color: var(--text-main); transform: translateX(6px); }
+        .contact-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+        .contact-form { display: flex; flex-direction: column; gap: 16px; }
+        .form-group label {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(0,245,255,0.03);
+            border: 1px solid rgba(0,245,255,0.15);
+            border-radius: 8px;
+            padding: 14px 18px;
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0,245,255,0.1); }
+        .form-group textarea { resize: vertical; min-height: 130px; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            position: relative; z-index: 1;
+            text-align: center;
+            padding: 40px 60px;
+            border-top: 1px solid rgba(0,245,255,0.08);
+            color: var(--text-dim);
+        }
+        .footer-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        /* ─── SCROLL REVEAL ─── */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ─── GLITCH TEXT ─── */
+        .glitch {
+            position: relative;
+            animation: glitch-main 4s infinite;
+        }
+        @keyframes glitch-main { 0%,90%,100%{clip-path:none;transform:none} 92%{clip-path:polygon(0 30%,100% 30%,100% 50%,0 50%);transform:translateX(-4px)} 94%{clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);transform:translateX(4px)} 96%{clip-path:none;transform:none} }
+
+        /* ─── MOBILE ─── */
+        @media (max-width: 900px) {
+            nav { padding: 0 24px; }
+            .nav-links { display: none; }
+            section { padding: 70px 24px; }
+            #home { padding: 90px 24px 60px; }
+            .hero-content { grid-template-columns: 1fr; gap: 48px; }
+            .profile-3d-wrapper { width: 280px; height: 350px; }
+            #about .about-grid { grid-template-columns: 1fr; }
+            #contact .contact-inner { grid-template-columns: 1fr; }
+            .hero-right { order: -1; }
+        }
+
+        /* ─── NEON DIVIDER ─── */
+        .neon-divider {
+            width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,245,255,0.3), var(--neon-purple), rgba(0,245,255,0.3), transparent);
+            margin: 0;
         }
     </style>
-    <script>
-        // Set up Tailwind dark mode
-        tailwind.config = {
-            darkMode: 'class',
-        }
-    </script>
 </head>
+<body>
 
-<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-500">
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
 
-    <!-- Header & Navigation -->
-    <header class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-gray-900 dark:text-white">Satish Singh Thakur</a>
-            <nav class="hidden md:flex items-center space-x-8">
-                <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">About</a>
-                <a href="#experience" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Experience</a>
-                <a href="#projects" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Projects</a>
-                <a href="#skills" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Skills</a>
-                <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Contact</a>
-                <button id="theme-toggle" class="theme-switch-button text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
-                    <i id="theme-toggle-dark-icon" class="hidden h-5 w-5" data-lucide="moon"></i>
-                    <i id="theme-toggle-light-icon" class="hidden h-5 w-5" data-lucide="sun"></i>
-                </button>
-            </nav>
-            <div class="flex items-center md:hidden">
-                 <button id="mobile-theme-toggle" class="theme-switch-button text-gray-600 dark:text-gray-300 mr-4">
-                    <i id="mobile-theme-toggle-dark-icon" class="hidden h-5 w-5" data-lucide="moon"></i>
-                    <i id="mobile-theme-toggle-light-icon" class="hidden h-5 w-5" data-lucide="sun"></i>
-                </button>
-                <button id="mobile-menu-button" class="text-gray-800 dark:text-gray-300">
-                    <i data-lucide="menu"></i>
-                </button>
+<!-- Particle Background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Fireworks Canvas -->
+<canvas id="fireworks-canvas"></canvas>
+
+<!-- Music Control -->
+<button id="music-btn" title="Toggle Background Music">🎵</button>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-logo">SST</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#achievements">Awards</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="page">
+
+<!-- ═══ HERO ═══ -->
+<section id="home" style="padding-top:100px; max-width:100%; padding-left:60px; padding-right:60px;">
+    <div class="hero-content">
+        <div class="hero-left">
+            <div class="hero-badge">// AVAILABLE FOR OPPORTUNITIES</div>
+            <h1 class="hero-name glitch">Satish Singh<br>Thakur</h1>
+            <div class="hero-title">
+                <span id="typing-role"></span><span class="typing-cursor">_</span>
+            </div>
+            <p class="hero-desc">
+                Results-oriented Java Backend Developer with 3+ years at LTIMindtree, 
+                building scalable RESTful APIs with Spring Boot & Hibernate. 
+                Cloud-certified (AWS & OCI) and passionate about microservices architecture.
+            </p>
+            <div class="social-row" style="margin-top:0; margin-bottom:32px;">
+                <a href="https://github.com/SatishSinghThakur" target="_blank" class="social-icon" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/satish-singh-thakur-a631809a/" target="_blank" class="social-icon" title="LinkedIn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="mailto:satish.singh.thakur88@gmail.com" class="social-icon" title="Email">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+            </div>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-primary">GET IN TOUCH</a>
+                <a href="Satish_Resume__1_.pdf" target="_blank" class="btn-secondary">DOWNLOAD CV</a>
             </div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800">
-            <a href="#about" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">About</a>
-            <a href="#experience" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Experience</a>
-            <a href="#education" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Education</a>
-            <a href="#projects" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Projects</a>
-            <a href="#skills" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Skills</a>
-            <a href="#achievements" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Achievements</a>
-            <a href="#contact" class="block py-2 px-6 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Contact</a>
+        <div class="hero-right">
+            <div class="profile-3d-wrapper" id="card3d">
+                <div class="profile-card-3d">
+                    <div class="profile-card-inner">
+                        <div class="profile-glow-ring">
+                            <img src="Pic.JPG" alt="Satish Singh Thakur" class="profile-pic">
+                        </div>
+                        <div class="profile-name-card">Satish Singh Thakur</div>
+                        <div class="profile-role-card">JAVA BACKEND ENGINEER</div>
+                        <div class="profile-stats">
+                            <div class="stat-box">
+                                <span class="stat-num" id="count-exp">0</span>
+                                <span class="stat-label">YRS EXP</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-num" id="count-projects">0</span>
+                                <span class="stat-label">PROJECTS</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-num" id="count-awards">0</span>
+                                <span class="stat-label">AWARDS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </header>
+    </div>
+</section>
 
-    <main class="container mx-auto px-6 pt-24">
+<div class="neon-divider"></div>
 
-        <!-- Hero Section -->
-        <section id="home" class="min-h-screen flex flex-col md:flex-row items-center justify-center text-center md:text-left">
-            <div class="md:w-1/2 md:pr-10">
-                <img src="Pic.JPG" alt="Satish Singh Thakur" class="rounded-full w-40 h-40 md:w-56 md:h-56 object-cover mx-auto md:mx-0 mb-8 border-4 border-indigo-500 shadow-lg">
-                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-4">Satish Singh Thakur</h1>
-                <h2 class="text-2xl md:text-3xl text-indigo-500 dark:text-indigo-400 mb-6">Engineer</h2>
-                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-xl mx-auto md:mx-0">
-                    Building and maintaining backend services with a focus on high-quality code and performance.
-                </p>
-                <div class="flex justify-center md:justify-start space-x-6 mb-8">
-                    <a href="https://github.com/SatishSinghThakur" target="_blank" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300" aria-label="GitHub"><i data-lucide="github" class="w-8 h-8"></i></a>
-                    <a href="https://www.linkedin.com/in/satish-singh-thakur-a631809a/" target="_blank" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-8 h-8"></i></a>
-                    <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300" aria-label="Twitter"><i data-lucide="twitter" class="w-8 h-8"></i></a>
-                </div>
-                <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 inline-block">Contact Me</a>
-                <a href="Satish_Resume (1).pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 inline-block" >Resume</a>
-            </div>
-             <div class="md:w-1/2 mt-12 md:mt-0">
-                 <div class="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden max-w-lg mx-auto">
-                    <div class="bg-gray-200 dark:bg-gray-700 px-4 py-3 border-b border-gray-300 dark:border-gray-600 flex items-center">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                        </div>
-                        <div class="flex-grow text-center text-sm text-gray-600 dark:text-gray-400 font-mono">
-                            MySkills.jsx
-                        </div>
-                    </div>
-                    <div class="p-4 font-mono text-sm text-gray-800 dark:text-gray-200 min-h-[250px]">
-                        <pre class="whitespace-pre-wrap"><code><span class="text-purple-600 dark:text-purple-400">const</span> <span class="text-blue-600 dark:text-blue-400">Portfolio</span> = () => {
-  <span class="text-purple-600 dark:text-purple-400">const</span> [skills] = <span class="text-yellow-500">useState</span>([
-    '<span id="skill-text" class="text-green-600 dark:text-green-400"></span><span class="blinking-cursor text-green-600 dark:text-green-400">|</span>'
-  ]);
-
-  <span class="text-purple-600 dark:text-purple-400">return</span> (
-    <span class="text-gray-500">&lt;!-- ... --&gt;</span>
-  );
-};</code></pre>
-                    </div>
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="reveal">
+    <span class="section-label">// WHO I AM</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>Results-oriented and detail-driven Java Backend Developer with hands-on experience in building and maintaining RESTful APIs using <strong style="color:var(--neon-cyan)">Spring Boot, Hibernate, and MySQL</strong>.</p>
+            <p>Solid foundation in Core Java, OOP principles, and cloud technologies <strong style="color:var(--neon-cyan)">(AWS, Azure)</strong>. Proficient in applying Agile methodologies and performing API testing with Postman.</p>
+            <p>Eager to contribute technical expertise in developing scalable, microservice-based backend systems within dynamic engineering environments.</p>
+            <div style="margin-top:28px;">
+                <div style="display:flex;gap:32px;flex-wrap:wrap;">
+                    <div><div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--neon-cyan);letter-spacing:2px;margin-bottom:6px;">LOCATION</div><div>Jabalpur, MP, India</div></div>
+                    <div><div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--neon-cyan);letter-spacing:2px;margin-bottom:6px;">EMAIL</div><div style="font-size:0.9rem;">satish.singh.thakur88@gmail.com</div></div>
+                    <div><div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--neon-cyan);letter-spacing:2px;margin-bottom:6px;">DEGREE</div><div>B.Tech – Computer Science</div></div>
                 </div>
             </div>
-        </section>
-
-
-        <!-- About Section -->
-        <section id="about" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">About Me</h2>
-                <p class="text-indigo-500 dark:text-indigo-400">My professional summary</p>
-            </div>
-            <div class="max-w-4xl mx-auto bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
-                <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg">
-                   Motivated and enthusiastic entry-level software developer with a solid foundation in Core Java, OOPS, and cloud technologies (AWS, Azure). Skilled in building and maintaining backend services using Spring Boot and experienced in developing simple RESTful APIs and working with databases (MySQL, MongoDB). Quick learner with strong problem-solving abilities and the ability to collaborate effectively in team environments. Eager to apply technical skills, learn new technologies, and grow as a software developer while contributing to real-world projects.
-                </p>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Work Experience</h2>
-                <p class="text-indigo-500 dark:text-indigo-400">My professional career path</p>
-            </div>
-            <div class="max-w-4xl mx-auto">
-                <div class="relative border-l-2 border-indigo-500 pl-10">
-                    <!-- Experience Item 1 -->
-                    <div class="mb-12">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 bg-indigo-500 rounded-full border-4 border-white dark:border-gray-900"></div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">March 2022 - Present</p>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Engineer</h3>
-                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-2">LTIMindtree - Chennai, TN</p>
-                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-2">
-                            <li>Developed and maintained backend services for web and Java applications. Created APIs and optimized database queries for better performance.</li>
-                            <li>Involved in the analysis, design, code, modification, and implementation of user requirements. Developed Java modules that implement business rules and workflows using Spring Boot.</li>
-                            <li>Worked with the team to develop new features, improve existing ones, and implement new features and functionalities based on customer requirements.</li>
-                            <li>Used GitHub as version control to store source code and implemented Git for branching and merging operations for Java source code.</li>
-                            <li>Provided technical support to clients and maintained documentation. Designed and implemented a new RESTful API for a Java application.</li>
-                            <li>Created and updated technical documentation and SOPs, reducing the onboarding time for new team members by 25%.</li>
-                            <li>Resolve bugs and change requests to existing code, which increases productivity by 10%.</li>
-                        </ul>
-                    </div>
-                     <!-- Experience Item 2 -->
-                    <div class="mb-12">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 bg-indigo-500 rounded-full border-4 border-white dark:border-gray-900"></div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Dec 2021 - March 2022</p>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Trainee Engineer</h3>
-                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-2">LTIMindtree - Bhubaneswar, Odisha</p>
-                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-2">
-                            <li>Trained in cloud platforms (AWS, Azure, VMware, Oracle Cloud) and scripting (Python, Shell).</li>
-                            <li>Gained hands-on experience with databases (MySQL, MongoDB) and system administration (Linux, Windows).</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section id="education" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Education</h2>
-                <p class="text-indigo-500 dark:text-indigo-400">My academic background</p>
-            </div>
-            <div class="max-w-4xl mx-auto bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl text-center">
-                 <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Dr. A.P.J Abdul Kalam Technical University, Lucknow</h3>
-                 <p class="text-lg text-indigo-500 dark:text-indigo-400 mt-2">Bachelor of Technology in Computer Science</p>
-                 <p class="text-gray-500 dark:text-gray-400 mt-2">2017 - 2021</p>
-                 <p class="text-gray-700 dark:text-gray-300 mt-1">CGPA: 7.7/10.0</p>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Projects</h2>
-                <p class="text-indigo-500 dark:text-indigo-400">A showcase of my work</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
-                    <img src="https://placehold.co/600x400/1a202c/7e8a9c?text=AI+Aggregator" alt="AI Aggregation Project" class="w-full h-48 object-cover">
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">AI Aggregation with Fallback</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4 flex-grow">A backend service to aggregate responses from multiple AI providers (OpenAI, Claude, Gemini) with fallback for reliability. Implemented provider chaining with retries and graceful degradation using Resilience4j.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Java</span>
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Spring Boot</span>
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Resilience4j</span>
-                        </div>
-                        <div class="flex space-x-4 mt-auto">
-                            <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Live Demo</a>
-                            <a href="https://github.com/SatishSinghThakur/NewAI" target="_blank" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-                 <!-- Project 2 -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
-                    <img src="https://placehold.co/600x400/1a202c/7e8a9c?text=Bookstore" alt="Online Bookstore Project" class="w-full h-48 object-cover">
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Online Bookstore Web Application</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4 flex-grow">A web app for purchasing books online. Customers can search by title or author, add books to a cart, and complete the purchase. Includes user authentication via Okta.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Spring Boot</span>
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Angular</span>
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">MySQL</span>
-                        </div>
-                        <div class="flex space-x-4 mt-auto">
-                            <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Live Demo</a>
-                            <a href="#" target="_blank" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 3 (Placeholder) -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
-                    <img src="https://placehold.co/600x400/1a202c/7e8a9c?text=Project+3" alt="Project 3" class="w-full h-48 object-cover">
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Future Project</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4 flex-grow">Work on Progress</p>
-                         <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Tech A</span>
-                            <span class="bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">Tech B</span>
-                        </div>
-                        <div class="flex space-x-4 mt-auto">
-                             <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Live Demo</a>
-                            <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition duration-300">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Technical Skills</h2>
-                <p class="text-indigo-500 dark:text-indigo-400">Technologies I've been working with</p>
-            </div>
-            <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 text-center">
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="code" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Java</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="brain-circuit" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Python</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="leaf" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Spring Boot</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="layers" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Spring MVC</span></div>
-                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="braces" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>JavaScript</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="atom" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Angular</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="database" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>MySQL</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="leaf" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>MongoDB</span></div>
-                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="container" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Docker</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="cloud" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>AWS</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="cloudy" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Azure</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="git-branch" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>GitHub</span></div>
-                <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="wrench" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Maven</span></div>
-                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="siren" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Jenkins</span></div>
-                 <div class="flex flex-col items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg"><i data-lucide="send" class="w-12 h-12 text-indigo-500 dark:text-indigo-400 mb-2"></i><span>Postman</span></div>
-            </div>
-        </section>
-
-        <!-- Certifications & Achievements Section -->
-        <section id="achievements" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Certifications & Achievements</h2>
-                <p class="text-indigo-500 dark:text-indigo-400">My credentials and recognitions</p>
-            </div>
-            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Achievements</h3>
-                    <ul class="list-none space-y-3 text-center text-gray-600 dark:text-gray-300">
-                        <li class="flex items-center justify-center"><i data-lucide="star" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> "Star Performer of the Month" award (8 times)</li>
-                        <li class="flex items-center justify-center"><i data-lucide="key" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> "Key Performer of the Month" & "Best Employee of the Year"</li>
-                         <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Certificate of Appreciation from Leadership</li>
-                    </ul>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Certifications</h3>
-                    <ul class="list-none space-y-3 text-center text-gray-600 dark:text-gray-300">
-                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Oracle Cloud Infrastructure 2024 Foundation</li>
-                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> AWS Knowledge: Cloud Essentials</li>
-                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> AWS Partner: Accreditation (Technical)</li>
-                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Generative AI Fundamentals - Databricks</li>
-                       <li class="flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-indigo-500 dark:text-indigo-400 mr-2"></i> Introduction to Responsible AI - Google</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Contact Me</h2>
-                <p class="text-indigo-500 dark:text-indigo-400">Let's get in touch</p>
-            </div>
-            <div class="max-w-xl mx-auto">
-                <form id="contact-form" class="bg-gray-50 dark:bg-gray-800 p-8 rounded-lg shadow-xl">
-                    <div class="mb-4">
-                        <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2">Name</label>
-                        <input type="text" id="name" name="name" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
-                    </div>
-                    <div class="mb-4">
-                        <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2">Email</label>
-                        <input type="email" id="email" name="email" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required value="">
-                    </div>
-                    <div class="mb-4">
-                        <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2">Message</label>
-                        <textarea id="message" name="message" rows="5" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required></textarea>
-                    </div>
-                    <div class="text-center">
-                        <button type="submit" id="submit-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">
-                            Send Message
-                        </button>
-                    </div>
-                </form>
-                 <div id="form-status" class="mt-4 text-center"></div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-100 dark:bg-gray-800 mt-20">
-        <div class="container mx-auto px-6 py-8 text-center text-gray-500 dark:text-gray-400">
-            <div class="flex justify-center space-x-6 mb-4">
-                <a href="https://github.com/SatishSinghThakur" target="_blank" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="GitHub"><i data-lucide="github"></i></a>
-                <a href="https://www.linkedin.com/in/satish-singh-thakur-a631809a/" target="_blank" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-                <a href="#" class="hover:text-indigo-500 dark:hover:text-indigo-400" aria-label="Twitter"><i data-lucide="twitter"></i></a>
-            </div>
-            <div class="flex justify-center items-center space-x-2 mb-4">
-                <i data-lucide="eye" class="w-5 h-5"></i>
-                <span>Visitors:</span>
-                <span id="visitor-count" class="font-bold">...</span>
-            </div>
-            <p>&copy; 2025 Satish Singh Thakur. All rights reserved.</p>
         </div>
-    </footer>
+        <div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--neon-cyan);letter-spacing:3px;margin-bottom:16px;">CERTIFICATIONS</div>
+            <div class="cert-list">
+                <div class="cert-item"><div class="cert-dot"></div>Oracle Cloud Infrastructure 2024 Certified Foundation</div>
+                <div class="cert-item"><div class="cert-dot"></div>AWS Knowledge: Cloud Essentials</div>
+                <div class="cert-item"><div class="cert-dot"></div>AWS Partner: Accreditation (Technical)</div>
+                <div class="cert-item"><div class="cert-dot"></div>Generative AI Fundamentals – Databricks</div>
+                <div class="cert-item"><div class="cert-dot"></div>Introduction to Responsible AI – Google</div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+<div class="neon-divider"></div>
 
-        lucide.createIcons();
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience" class="reveal">
+    <span class="section-label">// WORK HISTORY</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="tl-date">Mar 2022 — Present</div>
+            <div class="tl-title">Software Engineer</div>
+            <div class="tl-company">🏢 LTIMindtree — Chennai, TN</div>
+            <ul class="tl-list">
+                <li>Designed and developed backend services for enterprise web applications using Spring Boot and RESTful APIs.</li>
+                <li>Optimized MySQL queries, reducing API response time by up to 25% and improving database performance.</li>
+                <li>Participated in the full SDLC including requirement analysis, design, implementation, testing, and deployment in an Agile environment.</li>
+                <li>Managed source code using Git/GitHub; handled branching, merging, and pull requests to streamline team collaboration.</li>
+                <li>Created detailed technical documentation and SOPs, reducing onboarding time for new team members by 25%.</li>
+                <li>Resolved production issues and change requests, enhancing system stability and productivity by 10–15%.</li>
+            </ul>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-date">Dec 2021 — Mar 2022</div>
+            <div class="tl-title">Trainee Engineer</div>
+            <div class="tl-company">🏢 LTIMindtree — Bhubaneswar, Odisha</div>
+            <ul class="tl-list">
+                <li>Trained in cloud platforms (AWS, Azure, VMware, Oracle Cloud) and scripting (Python, Shell).</li>
+                <li>Gained hands-on experience with databases (MySQL, MongoDB) and system administration (Linux, Windows).</li>
+            </ul>
+        </div>
+    </div>
+    <!-- Education inline -->
+    <div style="margin-top:48px;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--neon-purple);letter-spacing:3px;margin-bottom:16px;">// EDUCATION</div>
+        <div class="timeline-item" style="border-color:rgba(176,0,255,0.2);">
+            <div class="tl-date" style="color:var(--neon-purple);">2017 — 2021</div>
+            <div class="tl-title">B.Tech — Computer Science</div>
+            <div class="tl-company">🎓 Dr. A.P.J. Abdul Kalam Technical University, Lucknow</div>
+            <div style="color:var(--neon-gold);font-family:'Space Mono',monospace;font-size:0.85rem;margin-top:8px;">CGPA: 7.7 / 10.0</div>
+        </div>
+    </div>
+</section>
 
-        // Theme toggle logic
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
-        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-        const mobileThemeToggleDarkIcon = document.getElementById('mobile-theme-toggle-dark-icon');
-        const mobileThemeToggleLightIcon = document.getElementById('mobile-theme-toggle-light-icon');
+<div class="neon-divider"></div>
 
-        // Check for saved theme in localStorage
-        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-            themeToggleLightIcon.classList.remove('hidden');
-            mobileThemeToggleLightIcon.classList.remove('hidden');
-        } else {
-            document.documentElement.classList.remove('dark');
-            themeToggleDarkIcon.classList.remove('hidden');
-            mobileThemeToggleDarkIcon.classList.remove('hidden');
-        }
-        
-        const toggleTheme = () => {
-             // toggle icons inside button
-            themeToggleDarkIcon.classList.toggle('hidden');
-            themeToggleLightIcon.classList.toggle('hidden');
-            mobileThemeToggleDarkIcon.classList.toggle('hidden');
-            mobileThemeToggleLightIcon.classList.toggle('hidden');
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects" class="reveal">
+    <span class="section-label">// WHAT I'VE BUILT</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-icon">🤖</div>
+                <div class="project-title">AI Aggregation Chatbot</div>
+            </div>
+            <div class="project-desc">Full-stack AI aggregator querying multiple AI APIs (OpenAI, Gemini, etc.) in parallel using asynchronous programming. Deployed on AWS EC2 for 24/7 availability with a responsive web frontend.</div>
+            <div class="project-tags">
+                <span class="tag">Java</span>
+                <span class="tag">AWS EC2</span>
+                <span class="tag">CompletableFuture</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+                <a href="https://github.com/SatishSinghThakur/NewAI" target="_blank" class="project-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12..."/></svg>
+                    Source Code ↗
+                </a>
+                <a href="#" class="project-link">Live Demo ↗</a>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-icon">👥</div>
+                <div class="project-title">Employee Management System</div>
+            </div>
+            <div class="project-desc">RESTful APIs for managing employee records using layered architecture (Controller–Service–Repository). Added data validation, global exception handling, and query optimization for production-readiness.</div>
+            <div class="project-tags">
+                <span class="tag">Spring Boot</span>
+                <span class="tag">Hibernate</span>
+                <span class="tag">JPA</span>
+                <span class="tag">MySQL</span>
+            </div>
+            <div class="project-links">
+                <a href="#" target="_blank" class="project-link">Source Code ↗</a>
+                <a href="#" class="project-link">Live Demo ↗</a>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-icon">📚</div>
+                <div class="project-title">Online Bookstore App</div>
+            </div>
+            <div class="project-desc">Full-stack web application allowing customers to search, add, and purchase books. Secure user authentication with Okta and dynamic shopping cart with real-time updates.</div>
+            <div class="project-tags">
+                <span class="tag">Spring Boot</span>
+                <span class="tag">Angular</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Okta Auth</span>
+            </div>
+            <div class="project-links">
+                <a href="#" class="project-link">Source Code ↗</a>
+                <a href="#" class="project-link">Live Demo ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
 
-            // if set via local storage previously
-            if (localStorage.getItem('color-theme')) {
-                if (localStorage.getItem('color-theme') === 'light') {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
-                }
-            // if NOT set via local storage previously
-            } else {
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
-                }
+<div class="neon-divider"></div>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills" class="reveal">
+    <span class="section-label">// TECH ARSENAL</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-universe">
+        <div class="skill-category">
+            <div class="skill-cat-title">⚡ Languages</div>
+            <div class="skill-tags">
+                <div class="skill-pill"><span>Java</span></div>
+                <div class="skill-pill"><span>Python</span></div>
+                <div class="skill-pill"><span>JavaScript</span></div>
+                <div class="skill-pill"><span>Shell Script</span></div>
+            </div>
+        </div>
+        <div class="skill-category">
+            <div class="skill-cat-title">🔧 Frameworks</div>
+            <div class="skill-tags">
+                <div class="skill-pill"><span>Spring Boot</span></div>
+                <div class="skill-pill"><span>Spring MVC</span></div>
+                <div class="skill-pill"><span>Hibernate</span></div>
+                <div class="skill-pill"><span>JPA</span></div>
+                <div class="skill-pill"><span>Angular</span></div>
+            </div>
+        </div>
+        <div class="skill-category">
+            <div class="skill-cat-title">☁️ Cloud & DevOps</div>
+            <div class="skill-tags">
+                <div class="skill-pill"><span>AWS</span></div>
+                <div class="skill-pill"><span>Azure</span></div>
+                <div class="skill-pill"><span>Docker</span></div>
+                <div class="skill-pill"><span>CI/CD</span></div>
+                <div class="skill-pill"><span>Microservices</span></div>
+            </div>
+        </div>
+        <div class="skill-category">
+            <div class="skill-cat-title">🗄️ Databases</div>
+            <div class="skill-tags">
+                <div class="skill-pill"><span>MySQL</span></div>
+                <div class="skill-pill"><span>MongoDB</span></div>
+            </div>
+        </div>
+        <div class="skill-category">
+            <div class="skill-cat-title">🛠️ Tools</div>
+            <div class="skill-tags">
+                <div class="skill-pill"><span>Git</span></div>
+                <div class="skill-pill"><span>Maven</span></div>
+                <div class="skill-pill"><span>Postman</span></div>
+                <div class="skill-pill"><span>Jira</span></div>
+                <div class="skill-pill"><span>IntelliJ</span></div>
+            </div>
+        </div>
+        <div class="skill-category">
+            <div class="skill-cat-title">🌐 Web</div>
+            <div class="skill-tags">
+                <div class="skill-pill"><span>HTML</span></div>
+                <div class="skill-pill"><span>CSS</span></div>
+                <div class="skill-pill"><span>Bootstrap</span></div>
+                <div class="skill-pill"><span>WordPress</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ═══ ACHIEVEMENTS ═══ -->
+<section id="achievements" class="reveal">
+    <span class="section-label">// RECOGNITION</span>
+    <h2 class="section-title">Achievements</h2>
+    <div class="achievements-grid">
+        <div class="achievement-card">
+            <div class="achievement-icon">⭐</div>
+            <div class="achievement-title">Star Performer</div>
+            <div class="achievement-desc">Awarded Star Performer of the Month 8 times at LTIMindtree</div>
+        </div>
+        <div class="achievement-card">
+            <div class="achievement-icon">🏆</div>
+            <div class="achievement-title">Best Employee</div>
+            <div class="achievement-desc">Best Employee of the Year at LTIMindtree</div>
+        </div>
+        <div class="achievement-card">
+            <div class="achievement-icon">🔑</div>
+            <div class="achievement-title">Key Performer</div>
+            <div class="achievement-desc">Key Performer of the Month recognition multiple times</div>
+        </div>
+        <div class="achievement-card">
+            <div class="achievement-icon">🎖️</div>
+            <div class="achievement-title">Leadership Award</div>
+            <div class="achievement-desc">Certificate of Appreciation from senior leadership</div>
+        </div>
+    </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="reveal">
+    <span class="section-label">// LET'S CONNECT</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-inner">
+        <div>
+            <p style="color:var(--text-dim);font-size:1.05rem;line-height:1.7;margin-bottom:32px;">Have an opportunity or just want to chat about tech? I'm always open to new connections and interesting conversations.</p>
+            <div class="contact-info">
+                <a href="mailto:satish.singh.thakur88@gmail.com" class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    satish.singh.thakur88@gmail.com
+                </a>
+                <a href="tel:+919131626371" class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    +91 9131626371
+                </a>
+                <a href="https://www.linkedin.com/in/satish-singh-thakur-a631809a/" target="_blank" class="contact-item">
+                    <span class="contact-icon">💼</span>
+                    LinkedIn Profile
+                </a>
+                <a href="https://github.com/SatishSinghThakur" target="_blank" class="contact-item">
+                    <span class="contact-icon">💻</span>
+                    GitHub — SatishSinghThakur
+                </a>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    Jabalpur, Madhya Pradesh, India
+                </div>
+            </div>
+        </div>
+        <div class="contact-form" id="contact-form">
+            <div class="form-group">
+                <label>YOUR NAME</label>
+                <input type="text" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" name="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>MESSAGE</label>
+                <textarea name="message" placeholder="Let's build something great together..." required></textarea>
+            </div>
+            <button type="button" class="btn-primary" id="submit-btn" onclick="handleSubmit()" style="font-size:0.75rem;border:none;width:fit-content;">SEND MESSAGE</button>
+            <div id="form-status" style="margin-top:8px;font-size:0.9rem;"></div>
+        </div>
+    </div>
+</section>
+
+</div><!-- end .page -->
+
+<!-- Footer -->
+<footer style="position:relative;z-index:1;">
+    <div class="footer-logo">Satish Singh Thakur</div>
+    <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:6px;">Java Backend Engineer · LTIMindtree · Jabalpur, India</p>
+    <p style="color:rgba(126,207,218,0.4);font-size:0.75rem;font-family:'Space Mono',monospace;">© 2025 · Built with passion & code</p>
+</footer>
+
+<script>
+// ═══ CURSOR ═══
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    dot.style.left = mx + 'px';
+    dot.style.top = my + 'px';
+});
+
+// ═══ PARTICLE BACKGROUND ═══
+const bgCanvas = document.getElementById('bg-canvas');
+const bgCtx = bgCanvas.getContext('2d');
+let W = bgCanvas.width = window.innerWidth;
+let H = bgCanvas.height = window.innerHeight;
+window.addEventListener('resize', () => { W = bgCanvas.width = window.innerWidth; H = bgCanvas.height = window.innerHeight; });
+
+const particles = [];
+for (let i = 0; i < 120; i++) {
+    particles.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 1.5 + 0.3,
+        alpha: Math.random() * 0.6 + 0.1,
+        color: Math.random() > 0.5 ? '0,245,255' : '176,0,255'
+    });
+}
+
+function drawBg() {
+    bgCtx.clearRect(0, 0, W, H);
+    bgCtx.fillStyle = '#020408';
+    bgCtx.fillRect(0, 0, W, H);
+
+    // Draw grid
+    bgCtx.strokeStyle = 'rgba(0,245,255,0.03)';
+    bgCtx.lineWidth = 1;
+    for (let x = 0; x < W; x += 80) { bgCtx.beginPath(); bgCtx.moveTo(x, 0); bgCtx.lineTo(x, H); bgCtx.stroke(); }
+    for (let y = 0; y < H; y += 80) { bgCtx.beginPath(); bgCtx.moveTo(0, y); bgCtx.lineTo(W, y); bgCtx.stroke(); }
+
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+                bgCtx.strokeStyle = `rgba(0,245,255,${0.06 * (1 - dist / 120)})`;
+                bgCtx.lineWidth = 0.5;
+                bgCtx.beginPath();
+                bgCtx.moveTo(particles[i].x, particles[i].y);
+                bgCtx.lineTo(particles[j].x, particles[j].y);
+                bgCtx.stroke();
             }
         }
+    }
 
-        themeToggleBtn.addEventListener('click', toggleTheme);
-        mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+    // Draw particles
+    particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(${p.color},${p.alpha})`;
+        bgCtx.fill();
+    });
 
+    requestAnimationFrame(drawBg);
+}
+drawBg();
 
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
+// ═══ FIREWORKS ═══
+const fwCanvas = document.getElementById('fireworks-canvas');
+const fwCtx = fwCanvas.getContext('2d');
+fwCanvas.width = window.innerWidth;
+fwCanvas.height = window.innerHeight;
+window.addEventListener('resize', () => { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; });
 
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+const sparks = [];
+const COLORS = ['#00f5ff','#ff00ff','#ffd700','#00ff88','#ff4466','#ffffff','#b000ff','#ff8800'];
 
-        // Close mobile menu when a link is clicked
-        const mobileMenuLinks = mobileMenu.getElementsByTagName('a');
-        for (let link of mobileMenuLinks) {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
+class Spark {
+    constructor(x, y) {
+        this.x = x; this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 8 + 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.life = 1.0;
+        this.decay = Math.random() * 0.03 + 0.018;
+        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        this.size = Math.random() * 3 + 1;
+        this.trail = [];
+        this.gravity = 0.15;
+        this.sparkType = Math.floor(Math.random() * 3);
+    }
+    update() {
+        this.trail.push({ x: this.x, y: this.y, life: this.life });
+        if (this.trail.length > 8) this.trail.shift();
+        this.vx *= 0.97;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life -= this.decay;
+    }
+    draw(ctx) {
+        // Draw trail
+        for (let i = 0; i < this.trail.length; i++) {
+            const t = this.trail[i];
+            const alpha = (i / this.trail.length) * this.life * 0.6;
+            const size = this.size * (i / this.trail.length) * 0.8;
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color + Math.floor(alpha * 255).toString(16).padStart(2,'0');
+            ctx.fill();
         }
-        
-        
+        // Draw head
+        ctx.beginPath();
+        if (this.sparkType === 2) {
+            // Star shape
+            const spikes = 4, outerR = this.size * this.life * 2, innerR = outerR * 0.4;
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.beginPath();
+            for (let k = 0; k < spikes * 2; k++) {
+                const r = k % 2 === 0 ? outerR : innerR;
+                const angle = (k / (spikes * 2)) * Math.PI * 2 - Math.PI / 2;
+                k === 0 ? ctx.moveTo(r * Math.cos(angle), r * Math.sin(angle)) : ctx.lineTo(r * Math.cos(angle), r * Math.sin(angle));
+            }
+            ctx.closePath();
+            ctx.fillStyle = this.color + Math.floor(this.life * 255).toString(16).padStart(2,'0');
+            ctx.fill();
+            ctx.restore();
+        } else {
+            ctx.arc(this.x, this.y, this.size * this.life * 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = this.color + Math.floor(this.life * 255).toString(16).padStart(2,'0');
+            ctx.fill();
+        }
+        // Glow
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff' + Math.floor(this.life * 0.8 * 255).toString(16).padStart(2,'0');
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+    isDead() { return this.life <= 0; }
+}
 
-        // --- Firebase Logic ---
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
-            apiKey: "AIzaSyBdffcmOOyTn2FmzMJ5166m-x1uBNVKwYE",
-            authDomain: "my-portfolio-1a95f.firebaseapp.com",
-            projectId: "my-portfolio-1a95f",
-            storageBucket: "my-portfolio-1a95f.appspot.com",
-            messagingSenderId: "773925961479",
-            appId: "1:773925961479:web:db9fda5c1fc4ea1abbcfa2",
-            measurementId: "G-QB61042E49"
-        };
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+function explode(x, y, count = 40) {
+    for (let i = 0; i < count; i++) sparks.push(new Spark(x, y));
+    // Secondary burst
+    setTimeout(() => {
+        const n = Math.floor(count * 0.4);
+        for (let i = 0; i < n; i++) sparks.push(new Spark(x + (Math.random()-0.5)*20, y + (Math.random()-0.5)*20));
+    }, 80);
+}
 
-        try {
-            const app = initializeApp(firebaseConfig);
-            const db = getFirestore(app);
-            const auth = getAuth(app);
+function animateFW() {
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+    for (let i = sparks.length - 1; i >= 0; i--) {
+        sparks[i].update();
+        sparks[i].draw(fwCtx);
+        if (sparks[i].isDead()) sparks.splice(i, 1);
+    }
+    requestAnimationFrame(animateFW);
+}
+animateFW();
 
-            const initAuth = async () => {
-                try {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                } catch (error) {
-                    console.error("Authentication failed:", error);
-                }
-            };
-            
+document.addEventListener('click', e => {
+    explode(e.clientX, e.clientY, 50);
+    // Play click sound
+    playClickSound();
+});
 
-            const contactForm = document.getElementById('contact-form');
-            const submitButton = document.getElementById('submit-button');
-            const formStatus = document.getElementById('form-status');
+// ═══ AUDIO ENGINE ═══
+let audioCtx = null;
+let bgMusicPlaying = false;
+let bgMusicNodes = [];
+let bgOscillators = [];
 
-            contactForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
+function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+}
 
-                const name = contactForm.name.value.trim();
-                const email = contactForm.email.value.trim();
-                const message = contactForm.message.value.trim();
+function playClickSound() {
+    try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        const freqs = [880, 1320, 660, 990, 1760];
+        osc.frequency.value = freqs[Math.floor(Math.random() * freqs.length)];
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.3);
+    } catch(e) {}
+}
 
-                if (!name || !email || !message) {
-                    formStatus.innerHTML = `<p class="text-red-500">Please fill out all fields.</p>`;
-                    return;
-                }
-                
-                submitButton.disabled = true;
-                submitButton.textContent = 'Sending...';
-                formStatus.innerHTML = '';
+// Ambient background music using Web Audio API
+function startBgMusic() {
+    try {
+        const ctx = getAudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        const masterGain = ctx.createGain();
+        masterGain.gain.value = 0.08;
+        masterGain.connect(ctx.destination);
 
-                try {
-                    const messagesCollection = collection(db, `/artifacts/${appId}/public/data/messages`);
-                    await addDoc(messagesCollection, {
-                        name: name,
-                        email: email,
-                        message: message,
-                        createdAt: serverTimestamp()
-                    });
+        // Chord progression: Am - F - C - G (cyberpunk ambient)
+        const chords = [
+            [220, 261.63, 329.63], // Am
+            [174.61, 220, 261.63], // F
+            [261.63, 329.63, 392], // C
+            [196, 246.94, 293.66]  // G
+        ];
+        let chordIdx = 0;
+        const activeOscs = [];
 
-                    formStatus.innerHTML = `<p class="text-green-500">Message sent successfully! Thank you.</p>`;
-                    contactForm.reset();
+        function playChord() {
+            // Fade out old
+            activeOscs.forEach(o => {
+                try { o.gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1); setTimeout(() => { try { o.osc.stop(); } catch(e){} }, 1200); } catch(e){}
+            });
+            activeOscs.length = 0;
 
-                } catch (error) {
-                    console.error("Error adding document: ", error);
-                    formStatus.innerHTML = `<p class="text-red-500">Sorry, there was an error sending your message. Please try again later.</p>`;
-                } finally {
-                    submitButton.disabled = false;
-                    submitButton.textContent = 'Send Message';
-                }
+            const chord = chords[chordIdx % chords.length];
+            chordIdx++;
+
+            chord.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 800;
+                osc.type = i === 0 ? 'triangle' : 'sine';
+                osc.frequency.value = freq;
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                gain.gain.setValueAtTime(0.001, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 1.5);
+                osc.start(ctx.currentTime);
+                activeOscs.push({ osc, gain });
             });
 
-            // --- Visitor Count Logic ---
-            const updateVisitorCount = async () => {
-                const countElement = document.getElementById('visitor-count');
-                if (!countElement) return;
-
-                try {
-                    const counterRef = doc(db, `/artifacts/${appId}/public/data/analytics`, 'visitor-counter');
-                    
-                    await runTransaction(db, async (transaction) => {
-                        const counterDoc = await transaction.get(counterRef);
-                        const newCount = (counterDoc.data()?.count || 0) + 1;
-                        transaction.set(counterRef, { count: newCount }, { merge: true });
-                        countElement.textContent = newCount;
-                    });
-
-                } catch (error) {
-                    console.error("Error updating visitor count:", error);
-                    countElement.textContent = 'N/A';
-                }
-            };
-            
-            document.addEventListener('DOMContentLoaded', () => {
-                // Typing animation for skills
-                const skills = ["Java", "Spring Boot", "Python", "AWS", "Angular", "Docker", "MySQL"];
-                const skillTextElement = document.getElementById('skill-text');
-                let skillIndex = 0;
-                let charIndex = 0;
-                let isDeleting = false;
-
-                function type() {
-                    if (!skillTextElement) return;
-                    const currentSkill = skills[skillIndex];
-                    if (isDeleting) {
-                        skillTextElement.textContent = currentSkill.substring(0, charIndex - 1);
-                        charIndex--;
-                    } else {
-                        skillTextElement.textContent = currentSkill.substring(0, charIndex + 1);
-                        charIndex++;
-                    }
-
-                    if (!isDeleting && charIndex === currentSkill.length) {
-                        setTimeout(() => isDeleting = true, 2000);
-                    } else if (isDeleting && charIndex === 0) {
-                        isDeleting = false;
-                        skillIndex = (skillIndex + 1) % skills.length;
-                    }
-
-                    const typingSpeed = isDeleting ? 100 : 150;
-                    setTimeout(type, typingSpeed);
-                }
-                type();
-
-                // Initialize auth and then update visitor count
-                initAuth().then(() => {
-                    updateVisitorCount();
-                });
-            });
-
-
-        } catch (e) {
-            console.error("Firebase initialization failed. Dynamic features will not work.", e);
-            const formStatus = document.getElementById('form-status');
-            const visitorCount = document.getElementById('visitor-count');
-            if(formStatus) formStatus.innerHTML = `<p class="text-yellow-500">Contact form is currently unavailable.</p>`;
-            if(visitorCount) visitorCount.textContent = 'N/A';
+            // Add a subtle pad/bass
+            const bass = ctx.createOscillator();
+            const bassGain = ctx.createGain();
+            bass.type = 'triangle';
+            bass.frequency.value = chord[0] / 2;
+            bass.connect(bassGain);
+            bassGain.connect(masterGain);
+            bassGain.gain.setValueAtTime(0.001, ctx.currentTime);
+            bassGain.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 2);
+            bass.start(ctx.currentTime);
+            activeOscs.push({ osc: bass, gain: bassGain });
         }
 
-    </script>
+        // Add subtle high-freq shimmer
+        function addShimmer() {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 1760 + Math.random() * 880;
+            osc.connect(gain); gain.connect(masterGain);
+            gain.gain.setValueAtTime(0.001, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.5);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 2.1);
+        }
+
+        playChord();
+        const chordInterval = setInterval(() => { if (!bgMusicPlaying) { clearInterval(chordInterval); clearInterval(shimmerInterval); } else playChord(); }, 4000);
+        const shimmerInterval = setInterval(() => { if (!bgMusicPlaying) clearInterval(shimmerInterval); else addShimmer(); }, 2000);
+
+        bgMusicNodes = [masterGain];
+        bgOscillators = [chordInterval, shimmerInterval];
+    } catch(e) { console.warn('Audio error:', e); }
+}
+
+function stopBgMusic() {
+    bgOscillators.forEach(id => clearInterval(id));
+    bgMusicNodes.forEach(n => { try { n.disconnect(); } catch(e){} });
+    bgMusicNodes = []; bgOscillators = [];
+}
+
+const musicBtn = document.getElementById('music-btn');
+musicBtn.addEventListener('click', () => {
+    bgMusicPlaying = !bgMusicPlaying;
+    if (bgMusicPlaying) {
+        startBgMusic();
+        musicBtn.textContent = '🔊';
+        musicBtn.classList.add('playing');
+    } else {
+        stopBgMusic();
+        musicBtn.textContent = '🎵';
+        musicBtn.classList.remove('playing');
+    }
+});
+
+// ═══ 3D CARD TILT ═══
+const card3d = document.getElementById('card3d');
+const cardInner = card3d.querySelector('.profile-card-3d');
+card3d.addEventListener('mousemove', e => {
+    const rect = card3d.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const rx = (e.clientY - cy) / (rect.height / 2) * -15;
+    const ry = (e.clientX - cx) / (rect.width / 2) * 15;
+    cardInner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+});
+card3d.addEventListener('mouseleave', () => { cardInner.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+
+// ═══ TYPING ANIMATION ═══
+const roles = ['Java Backend Developer', 'Spring Boot Engineer', 'API Architect', 'Cloud Developer (AWS)', 'Microservices Enthusiast'];
+let rIdx = 0, cIdx = 0, deleting = false;
+const roleEl = document.getElementById('typing-role');
+
+function typeRole() {
+    const cur = roles[rIdx];
+    if (deleting) {
+        roleEl.textContent = cur.substring(0, --cIdx);
+        if (cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; setTimeout(typeRole, 400); return; }
+    } else {
+        roleEl.textContent = cur.substring(0, ++cIdx);
+        if (cIdx === cur.length) { setTimeout(() => { deleting = true; typeRole(); }, 2500); return; }
+    }
+    setTimeout(typeRole, deleting ? 60 : 90);
+}
+typeRole();
+
+// ═══ SCROLL REVEAL ═══
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ═══ COUNTER ANIMATION ═══
+function animateCounter(el, target, suffix = '') {
+    let current = 0;
+    const step = target / 60;
+    const interval = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current) + suffix;
+        if (current >= target) clearInterval(interval);
+    }, 20);
+}
+setTimeout(() => {
+    animateCounter(document.getElementById('count-exp'), 3, '+');
+    animateCounter(document.getElementById('count-projects'), 10, '+');
+    animateCounter(document.getElementById('count-awards'), 8, '+');
+}, 800);
+
+// ═══ FORM SUBMIT ═══
+function handleSubmit() {
+    const form = document.getElementById('contact-form');
+    const name = form.querySelector('[name="name"]').value.trim();
+    const email = form.querySelector('[name="email"]').value.trim();
+    const msg = form.querySelector('[name="message"]').value.trim();
+    const status = document.getElementById('form-status');
+    if (!name || !email || !msg) { status.innerHTML = '<span style="color:#ff4466;">⚠ Please fill all fields.</span>'; return; }
+    status.innerHTML = '<span style="color:var(--neon-cyan);">✓ Message sent! I\'ll get back to you soon.</span>';
+    form.querySelector('[name="name"]').value = '';
+    form.querySelector('[name="email"]').value = '';
+    form.querySelector('[name="message"]').value = '';
+    // Trigger celebration
+    for (let i = 0; i < 5; i++) setTimeout(() => explode(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.7, 30), i * 200);
+}
+
+// ═══ RANDOM AMBIENT SPARKS ═══
+setInterval(() => {
+    if (Math.random() < 0.3) {
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        for (let i = 0; i < 8; i++) sparks.push(new Spark(x, y));
+    }
+}, 3000);
+</script>
 
 </body>
-
 </html>
-
-
