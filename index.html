@@ -1446,125 +1446,7 @@ setTimeout(() => {
     animateCounter(document.getElementById('count-awards'), 8, '+');
 }, 800);
 
-// ═══ FIREBASE + FORM SUBMIT ═══
-import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js').then(({ initializeApp }) => {
-Promise.all([
-    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
-    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js')
-]).then(([{ getFirestore, collection, addDoc, serverTimestamp, doc, runTransaction }, { getAuth, signInAnonymously, signInWithCustomToken }]) => {
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyBdffcmOOyTn2FmzMJ5166m-x1uBNVKwYE",
-        authDomain: "my-portfolio-1a95f.firebaseapp.com",
-        projectId: "my-portfolio-1a95f",
-        storageBucket: "my-portfolio-1a95f.appspot.com",
-        messagingSenderId: "773925961479",
-        appId: "1:773925961479:web:db9fda5c1fc4ea1abbcfa2",
-        measurementId: "G-QB61042E49"
-    };
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-    try {
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
-
-        // Anonymous auth
-        const initAuth = async () => {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (err) { console.error('Auth failed:', err); }
-        };
-
-        // Visitor counter
-        const updateVisitorCount = async () => {
-            const el = document.getElementById('visitor-count');
-            if (!el) return;
-            try {
-                const counterRef = doc(db, `/artifacts/${appId}/public/data/analytics`, 'visitor-counter');
-                await runTransaction(db, async (tx) => {
-                    const snap = await tx.get(counterRef);
-                    const newCount = (snap.data()?.count || 0) + 1;
-                    tx.set(counterRef, { count: newCount }, { merge: true });
-                    el.textContent = newCount;
-                });
-            } catch (err) {
-                console.error('Visitor count error:', err);
-                const el2 = document.getElementById('visitor-count');
-                if (el2) el2.textContent = 'N/A';
-            }
-        };
-
-        initAuth().then(() => updateVisitorCount());
-
-        // Expose submit handler globally so the button onclick can call it
-        window.handleSubmit = async function() {
-            const form = document.getElementById('contact-form');
-            const name = form.querySelector('[name="name"]').value.trim();
-            const email = form.querySelector('[name="email"]').value.trim();
-            const msg = form.querySelector('[name="message"]').value.trim();
-            const status = document.getElementById('form-status');
-            const btn = document.getElementById('submit-btn');
-
-            if (!name || !email || !msg) {
-                status.innerHTML = '<span style="color:#ff4466;">⚠ Please fill all fields.</span>';
-                return;
-            }
-
-            btn.textContent = 'SENDING...';
-            btn.disabled = true;
-            status.innerHTML = '<span style="color:var(--neon-cyan);">⏳ Sending your message...</span>';
-
-            try {
-                const messagesCol = collection(db, `/artifacts/${appId}/public/data/messages`);
-                await addDoc(messagesCol, {
-                    name, email, message: msg,
-                    createdAt: serverTimestamp()
-                });
-
-                status.innerHTML = '<span style="color:var(--neon-green);">✓ Message sent! I\'ll get back to you soon. 🚀</span>';
-                form.querySelector('[name="name"]').value = '';
-                form.querySelector('[name="email"]').value = '';
-                form.querySelector('[name="message"]').value = '';
-
-                // Celebration fireworks
-                for (let i = 0; i < 6; i++) {
-                    setTimeout(() => explode(
-                        Math.random() * window.innerWidth,
-                        Math.random() * window.innerHeight * 0.7,
-                        35
-                    ), i * 180);
-                }
-
-            } catch (err) {
-                console.error('Firestore error:', err);
-                status.innerHTML = '<span style="color:#ff4466;">✗ Error sending message. Please try again.</span>';
-            } finally {
-                btn.textContent = 'SEND MESSAGE';
-                btn.disabled = false;
-            }
-        };
-
-    } catch (e) {
-        console.error('Firebase init failed:', e);
-        // Fallback: still show a UI response even if Firebase fails
-        window.handleSubmit = function() {
-            const form = document.getElementById('contact-form');
-            const name = form.querySelector('[name="name"]').value.trim();
-            const email = form.querySelector('[name="email"]').value.trim();
-            const msg = form.querySelector('[name="message"]').value.trim();
-            const status = document.getElementById('form-status');
-            if (!name || !email || !msg) { status.innerHTML = '<span style="color:#ff4466;">⚠ Please fill all fields.</span>'; return; }
-            status.innerHTML = '<span style="color:#ffaa00;">⚠ Firebase unavailable. Please email directly: satish.singh.thakur88@gmail.com</span>';
-        };
-    }
-
-});
-});
+// ═══ AMBIENT SPARKS ═══
 
 // ═══ AMBIENT SPARKS ═══
 setInterval(() => {
@@ -1574,6 +1456,127 @@ setInterval(() => {
         for (let i = 0; i < 8; i++) sparks.push(new Spark(x, y));
     }
 }, 3000);
+</script>
+
+<!-- ═══ FIREBASE MODULE (separate script so import works correctly) ═══ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBdffcmOOyTn2FmzMJ5166m-x1uBNVKwYE",
+    authDomain: "my-portfolio-1a95f.firebaseapp.com",
+    projectId: "my-portfolio-1a95f",
+    storageBucket: "my-portfolio-1a95f.appspot.com",
+    messagingSenderId: "773925961479",
+    appId: "1:773925961479:web:db9fda5c1fc4ea1abbcfa2",
+    measurementId: "G-QB61042E49"
+};
+
+try {
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+    const auth = getAuth(app);
+
+    // Sign in anonymously so Firestore security rules allow writes
+    const initAuth = async () => {
+        try {
+            await signInAnonymously(auth);
+        } catch (err) {
+            console.error('Auth failed:', err);
+        }
+    };
+
+    // appId fallback — MUST match original: 'default-app-id'
+    const appId = 'default-app-id';
+
+    // ── Visitor counter ──────────────────────────────────────────────
+    // Path: /artifacts/default-app-id/public/data/analytics/visitor-counter
+    const updateVisitorCount = async () => {
+        const countEl = document.getElementById('visitor-count');
+        if (!countEl) return;
+        try {
+            const counterRef = doc(db, `/artifacts/${appId}/public/data/analytics`, 'visitor-counter');
+            await runTransaction(db, async (tx) => {
+                const snap = await tx.get(counterRef);
+                const newCount = (snap.exists() ? (snap.data()?.count || 0) : 0) + 1;
+                tx.set(counterRef, { count: newCount }, { merge: true });
+                countEl.textContent = newCount;
+            });
+        } catch (err) {
+            console.warn('Visitor count error:', err);
+            const el = document.getElementById('visitor-count');
+            if (el) el.textContent = 'N/A';
+        }
+    };
+
+    await initAuth();
+    updateVisitorCount();
+
+    // ── Contact form submit ──────────────────────────────────────────
+    // Path: /artifacts/default-app-id/public/data/messages  (same as original)
+    window.handleSubmit = async function () {
+        const form   = document.getElementById('contact-form');
+        const name   = form.querySelector('[name="name"]').value.trim();
+        const email  = form.querySelector('[name="email"]').value.trim();
+        const msg    = form.querySelector('[name="message"]').value.trim();
+        const status = document.getElementById('form-status');
+        const btn    = document.getElementById('submit-btn');
+
+        if (!name || !email || !msg) {
+            status.innerHTML = '<span style="color:#ff4466;">⚠ Please fill all fields.</span>';
+            return;
+        }
+
+        btn.textContent = 'SENDING...';
+        btn.disabled = true;
+        status.innerHTML = '<span style="color:var(--neon-cyan);">⏳ Sending your message...</span>';
+
+        try {
+            // Exact same collection path as your original working code
+            const messagesCollection = collection(db, `/artifacts/${appId}/public/data/messages`);
+            await addDoc(messagesCollection, {
+                name:      name,
+                email:     email,
+                message:   msg,
+                createdAt: serverTimestamp()
+            });
+
+            status.innerHTML = '<span style="color:var(--neon-green);">✅ Message sent! I\'ll get back to you soon. 🚀</span>';
+            form.querySelector('[name="name"]').value    = '';
+            form.querySelector('[name="email"]').value   = '';
+            form.querySelector('[name="message"]').value = '';
+
+            // Celebration fireworks 🎆
+            if (typeof explode === 'function') {
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => explode(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight * 0.7, 35
+                    ), i * 180);
+                }
+            }
+
+        } catch (err) {
+            console.error('Firestore write error:', err);
+            status.innerHTML = `<span style="color:#ff4466;">✗ Error: ${err.code || err.message}. Please email directly.</span>`;
+        } finally {
+            btn.textContent = 'SEND MESSAGE';
+            btn.disabled = false;
+        }
+    };
+
+    console.log('✅ Firebase connected → path: /artifacts/default-app-id/public/data/messages');
+
+} catch (e) {
+    console.error('Firebase init error:', e);
+    // Graceful fallback so button still responds
+    window.handleSubmit = function () {
+        const status = document.getElementById('form-status');
+        status.innerHTML = '<span style="color:#ffaa00;">⚠ Service unavailable. Email: satish.singh.thakur88@gmail.com</span>';
+    };
+}
 </script>
 
 </body>
